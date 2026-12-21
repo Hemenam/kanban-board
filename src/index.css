@@ -1,0 +1,369 @@
+:root {
+  --bg-app: #f4f5f7;
+  --bg-column: #ebecf0;
+  --bg-card: #ffffff;
+  --text-primary: #172b4d;
+  --text-secondary: #5e6c84;
+  --primary: #0079bf;
+  --danger: #eb5a46;
+  --success: #61bd4f;
+  --warning: #f2d600;
+  --shadow: 0 1px 2px rgba(9, 30, 66, 0.25);
+  --radius: 6px;
+}
+
+body.dark-mode {
+  --bg-app: #121212;
+  --bg-column: #1e1e1e;
+  --bg-card: #2c2c2c;
+  --text-primary: #e0e0e0;
+  --text-secondary: #a0a0a0;
+  --primary: #4da6ff;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+body {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header & Controls */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+input,
+select {
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid #dfe1e6;
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.board {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  flex-grow: 1;
+  padding-bottom: 20px;
+}
+
+/* Component Specific Styles - Usually these go in separate files,
+   but for copy-paste ease, put these in index.css too */
+
+/* Column Styles */
+.column {
+  background: var(--bg-column);
+  min-width: 300px;
+  max-width: 300px;
+  border-radius: var(--radius);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+.column-header {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Task Card Styles */
+.task-card {
+  background: var(--bg-card);
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow);
+  cursor: grab;
+  transition: transform 0.2s;
+}
+.task-card:hover {
+  transform: translateY(-2px);
+}
+.priority-badge {
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  color: white;
+}
+.high {
+  background: var(--danger);
+}
+.medium {
+  background: #ff9f1a;
+}
+.low {
+  background: var(--success);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  padding: 0 4px;
+}
+.icon-btn:hover {
+  color: var(--danger);
+}
+
+.move-controls button {
+  font-size: 10px;
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  margin-left: 5px;
+  cursor: pointer;
+  color: var(--text-primary);
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: var(--bg-card);
+  padding: 24px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+.form-group {
+  margin-bottom: 16px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 14px;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  box-sizing: border-box;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+.btn-cancel {
+  background: transparent;
+  border: 1px solid var(--text-secondary);
+  color: var(--text-primary);
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn-save {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn-danger {
+  background: var(--danger);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.task-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0;
+}
+.label-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  color: #000;
+}
+
+/* Label manager */
+.label-manager {
+  padding: 16px;
+}
+.label-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.label-list {
+  list-style: none;
+  padding: 0;
+}
+.label-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.label-list button {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+/* Drag & drop visual feedback */
+.task-card.dragging {
+  opacity: 0.5;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+.column .task-list {
+  min-height: 100px; /* helps drop on empty column */
+}
+/* --- New Additions --- */
+.label-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.task-label {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  color: #000;
+  opacity: 0.9;
+  font-weight: 600;
+}
+.labels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 8px;
+}
+.label-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.controls-area {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.sub-controls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.label-manager-panel {
+  background: var(--bg-card);
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  position: absolute;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.label-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.tiny-del {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+}
+.move-select {
+  font-size: 11px;
+  padding: 2px;
+}
+.btn-secondary {
+  background: #5e6c84;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.add-col-form {
+  display: flex;
+  gap: 5px;
+}
+.input-sm {
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
